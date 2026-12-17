@@ -1,63 +1,32 @@
-import { Shield, Clock, Users, Award } from "lucide-react";
+import { ShieldCheck, Clock3, UsersRound, BadgeCheck } from "lucide-react";
 
 const features = [
-  {
-    icon: Shield,
-    title: "Ishonchli xizmat",
-    description: "100% tekshirilgan mulklar va ishonchli mulkdorlar bilan ishlash kafolati.",
-  },
-  {
-    icon: Clock,
-    title: "Tezkor jarayon",
-    description: "24 soat ichida ko'rishni tashkil etamiz va tez shartnoma imzolaymiz.",
-  },
-  {
-    icon: Users,
-    title: "Professional yordam",
-    description: "Tajribali mutaxassislarimiz har qadamda yordam berishadi.",
-  },
-  {
-    icon: Award,
-    title: "Sifat kafolati",
-    description: "Faqat yuqori sifatli va standartlarga javob beruvchi mulklar.",
-  },
+  { icon: ShieldCheck, title: "Tekshirilgan e’lonlar", description: "Har bir mulk va mulkdor ma’lumotlari e’lon joylashishidan oldin tekshiriladi." },
+  { icon: Clock3, title: "Tezkor javob", description: "Ko‘rish so‘rovlari tez yetkaziladi, savollaringizga mutaxassislar yordam beradi." },
+  { icon: UsersRound, title: "Insoniy yordam", description: "Qidiruvdan shartnoma imzolashgacha tajribali maslahatchi yoningizda bo‘ladi." },
+  { icon: BadgeCheck, title: "Shaffof shartlar", description: "Narx, qulayliklar va joylashuv haqida muhim ma’lumotlarni oldindan bilasiz." },
 ];
 
-const Features = () => {
-  return (
-    <section className="py-20 bg-secondary">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-            Nega bizni tanlashadi
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
-            Afzalliklarimiz
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {features.map((feature, index) => (
-            <div
-              key={feature.title}
-              className="text-center p-6 bg-card rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="w-16 h-16 mx-auto rounded-2xl gradient-hero flex items-center justify-center shadow-button mb-5">
-                <feature.icon className="w-7 h-7 text-primary-foreground" />
-              </div>
-              <h3 className="text-lg font-bold text-foreground mb-3">
-                {feature.title}
-              </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
-          ))}
-        </div>
+const Features = () => (
+  <section className="border-y border-border bg-card py-16 sm:py-20" aria-labelledby="features-heading">
+    <div className="section-shell">
+      <div className="mb-10 max-w-2xl">
+        <span className="eyebrow">Nega NestHaven</span>
+        <h2 id="features-heading" className="section-heading">Ishonch har bir qadamda</h2>
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map((feature) => (
+          <article key={feature.title} className="group">
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <feature.icon className="h-7 w-7" />
+            </div>
+            <h3 className="text-lg font-extrabold tracking-tight">{feature.title}</h3>
+            <p className="mt-3 text-sm leading-6 text-muted-foreground">{feature.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Features;

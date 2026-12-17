@@ -1,94 +1,26 @@
+import { Link } from "react-router-dom";
 import PropertyCard from "./PropertyCard";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
-
-import property1 from "@/assets/property-1.jpg";
-import property2 from "@/assets/property-2.jpg";
-import property3 from "@/assets/property-3.jpg";
-import property4 from "@/assets/property-4.jpg";
-
-const properties = [
-  {
-    id: 1,
-    image: property1,
-    title: "Zamonaviy studiya kvartira",
-    location: "Toshkent, Chilonzor tumani",
-    price: "$450",
-    beds: 1,
-    baths: 1,
-    area: 45,
-    featured: true,
-  },
-  {
-    id: 2,
-    image: property2,
-    title: "Hashamatli penthouse",
-    location: "Toshkent, Mirzo Ulug'bek",
-    price: "$1,200",
-    beds: 3,
-    baths: 2,
-    area: 150,
-    featured: true,
-  },
-  {
-    id: 3,
-    image: property3,
-    title: "Oilaviy hovli",
-    location: "Samarqand shahri",
-    price: "$800",
-    beds: 4,
-    baths: 3,
-    area: 220,
-    featured: false,
-  },
-  {
-    id: 4,
-    image: property4,
-    title: "Industrial loft",
-    location: "Toshkent, Yakkasaroy",
-    price: "$650",
-    beds: 2,
-    baths: 1,
-    area: 85,
-    featured: false,
-  },
-];
+import { ArrowRight, Sparkles } from "lucide-react";
+import { properties } from "@/lib/properties";
 
 const FeaturedProperties = () => {
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
-          <div>
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-              Premium Mulklar
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
-              Eng yaxshi takliflar
-            </h2>
-            <p className="text-muted-foreground mt-3 max-w-lg">
-              Bizning tanlangan eng yaxshi mulklarimizni ko'rib chiqing. 
-              Har bir uy sifat va qulaylik uchun tanlangan.
-            </p>
+    <section className="py-20 sm:py-24" aria-labelledby="featured-heading">
+      <div className="section-shell">
+        <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span className="eyebrow"><Sparkles className="h-4 w-4" /> Siz uchun tanlandi</span>
+            <h2 id="featured-heading" className="section-heading">Tavsiya etilgan uylar</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">Yuqori baholangan, qulay joylashuvga ega va so‘nggi kunlarda eng ko‘p ko‘rilgan e’lonlar.</p>
           </div>
-          <Button variant="heroOutline" className="gap-2 self-start md:self-auto">
-            Barchasini ko'rish
-            <ArrowRight className="w-4 h-4" />
+          <Button asChild variant="outline" className="self-start md:self-auto">
+            <Link to="/?view=search">Barcha uylarni ko‘rish <ArrowRight /></Link>
           </Button>
         </div>
 
-        {/* Properties Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {properties.map((property, index) => (
-            <div
-              key={property.id}
-              className="animate-fade-in"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <PropertyCard {...property} />
-            </div>
-          ))}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {properties.map((property) => <PropertyCard key={property.id} {...property} />)}
         </div>
       </div>
     </section>

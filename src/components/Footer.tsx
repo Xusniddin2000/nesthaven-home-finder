@@ -1,69 +1,119 @@
-import { type FormEvent, useState } from "react";
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin, Send, Clock3 } from "lucide-react";
-import { toast } from "sonner";
+import { Home, Mail, Phone, MapPin, Facebook, Instagram, Twitter, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import BrandLogo from "./BrandLogo";
 
 const Footer = () => {
-  const [emailError, setEmailError] = useState("");
-
-  const subscribe = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const email = String(new FormData(form).get("email") || "");
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setEmailError("To‘g‘ri email manzilini kiriting.");
-      return;
-    }
-    setEmailError("");
-    form.reset();
-    toast.success("Email manzilingiz qabul qilindi", { description: "Bu namoyish rejimi — obuna xizmati hali ulanmagan." });
-  };
-
   return (
-    <footer className="border-t border-border bg-card">
-      <div className="section-shell grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1.2fr] lg:gap-12">
-        <div>
-          <BrandLogo />
-          <p className="mt-5 max-w-sm text-sm leading-6 text-muted-foreground">Yangi uyni topishni sodda, xavfsiz va yoqimli tajribaga aylantiradigan ko‘chmas mulk platformasi.</p>
-          <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-muted-foreground"><Clock3 className="h-4 w-4 text-primary" /> Har kuni 09:00–20:00</div>
-        </div>
-        <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-wider">Sahifalar</h2>
-          <ul className="mt-5 space-y-3 text-sm font-medium text-muted-foreground">
-            <li><Link to="/" className="inline-flex min-h-8 items-center hover:text-primary">Bosh sahifa</Link></li>
-            <li><Link to="/?view=search" className="inline-flex min-h-8 items-center hover:text-primary">Barcha uylar</Link></li>
-            <li><Link to="/?view=favorites" className="inline-flex min-h-8 items-center hover:text-primary">Saralanganlar</Link></li>
-            <li><Link to="/?view=history" className="inline-flex min-h-8 items-center hover:text-primary">Ko‘rilgan uylar</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-wider">Aloqa</h2>
-          <ul className="mt-5 space-y-4 text-sm text-muted-foreground">
-            <li className="flex items-start gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>Toshkent shahri,<br />Amir Temur ko‘chasi, 15</span></li>
-            <li><a href="tel:+998901234567" className="flex min-h-8 items-center gap-3 hover:text-primary"><Phone className="h-5 w-5 text-primary" />+998 90 123 45 67</a></li>
-            <li><a href="mailto:info@nesthaven.uz" className="flex min-h-8 items-center gap-3 break-all hover:text-primary"><Mail className="h-5 w-5 shrink-0 text-primary" />info@nesthaven.uz</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 className="text-sm font-extrabold uppercase tracking-wider">Yangi uylardan xabardor bo‘ling</h2>
-          <p className="mt-5 text-sm leading-6 text-muted-foreground">Haftalik tanlangan e’lonlar va foydali maslahatlarni email orqali oling.</p>
-          <form onSubmit={subscribe} className="mt-5" noValidate>
-            <label htmlFor="newsletter-email" className="sr-only">Email manzilingiz</label>
-            <div className="flex gap-2">
-              <Input id="newsletter-email" name="email" type="email" placeholder="Email manzilingiz" className="h-12 min-w-0" onChange={() => setEmailError("")} aria-invalid={Boolean(emailError)} aria-describedby={emailError ? "newsletter-error" : undefined} />
-              <Button type="submit" size="icon" className="h-12 w-12" aria-label="Yangiliklarga obuna bo‘lish"><Send /></Button>
+    <footer className="bg-foreground text-primary-foreground">
+      <div className="container mx-auto px-4 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Brand */}
+          <div>
+            <Link to="/" className="flex items-center gap-2 mb-6">
+              <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center">
+                <Home className="w-5 h-5 text-primary-foreground" />
+              </div>
+              <span className="text-xl font-bold">NestPick</span>
+            </Link>
+            <p className="text-primary-foreground/70 text-sm leading-relaxed mb-6">
+              Orzuyingizdagi uyni topishda ishonchli hamkoringiz. 
+              Biz bilan qulaylik va ishonch bir joyda.
+            </p>
+            <div className="flex gap-3">
+              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+                <Facebook className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+                <Instagram className="w-5 h-5" />
+              </a>
+              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+                <Twitter className="w-5 h-5" />
+              </a>
             </div>
-            {emailError && <p id="newsletter-error" className="mt-2 text-xs font-semibold text-destructive">{emailError}</p>}
-          </form>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Tezkor havolalar</h3>
+            <ul className="space-y-3">
+              <li>
+                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                  Bosh sahifa
+                </Link>
+              </li>
+              <li>
+                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                  Mulklar
+                </Link>
+              </li>
+              <li>
+                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                  Biz haqimizda
+                </Link>
+              </li>
+              <li>
+                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                  Aloqa
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Aloqa</h3>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                <span className="text-primary-foreground/70 text-sm">
+                  Toshkent shahri, Amir Temur ko'chasi, 15
+                </span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-primary shrink-0" />
+                <span className="text-primary-foreground/70 text-sm">+998 90 123 45 67</span>
+              </li>
+              <li className="flex items-center gap-3">
+                <Mail className="w-5 h-5 text-primary shrink-0" />
+                <span className="text-primary-foreground/70 text-sm">info@nestpick.uz</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Newsletter */}
+          <div>
+            <h3 className="text-lg font-bold mb-6">Yangiliklar</h3>
+            <p className="text-primary-foreground/70 text-sm mb-4">
+              Eng so'nggi takliflar va yangiliklar haqida birinchi bo'lib xabar oling.
+            </p>
+            <div className="flex gap-2">
+              <input
+                type="email"
+                placeholder="Email manzilingiz"
+                className="flex-1 px-4 py-2 rounded-lg bg-primary-foreground/10 border-0 text-primary-foreground placeholder:text-primary-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              />
+              <Button variant="hero" size="icon" className="shrink-0">
+                <Send className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="border-t border-border">
-        <div className="section-shell flex flex-col gap-3 py-6 text-xs font-medium text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 NestHaven. Barcha huquqlar himoyalangan.</p>
-          <p>Uy topish — yangi hayotni boshlash.</p>
+
+      {/* Bottom Bar */}
+      <div className="border-t border-primary-foreground/10">
+        <div className="container mx-auto px-4 py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
+            <p>© 2024 NestPick. Barcha huquqlar himoyalangan.</p>
+            <div className="flex gap-6">
+              <Link to="/" className="hover:text-primary transition-colors">
+                Maxfiylik siyosati
+              </Link>
+              <Link to="/" className="hover:text-primary transition-colors">
+                Foydalanish shartlari
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

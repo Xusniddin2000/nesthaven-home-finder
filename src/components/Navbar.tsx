@@ -1,120 +1,95 @@
-import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useTheme } from "next-themes";
-import { Heart, Menu, Moon, Sun, X } from "lucide-react";
-import BrandLogo from "./BrandLogo";
-import { usePropertyExperience } from "@/hooks/use-property-experience";
-import { cn } from "@/lib/utils";
-
-const links = [
-  { label: "Bosh sahifa", to: "/" },
-  { label: "Uylar", to: "/?view=search" },
-  { label: "Qanday ishlaydi", to: "/#how-it-works" },
-  { label: "Biz haqimizda", to: "/#about" },
-];
+import { Home, Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const { theme, setTheme } = useTheme();
-  const { favorites } = usePropertyExperience();
-  const location = useLocation();
-
-  useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 16);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => setIsMenuOpen(false), [location.pathname, location.search, location.hash]);
 
   return (
-    <header className={cn(
-      "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300",
-      isScrolled || isMenuOpen
-        ? "border-border bg-background/95 shadow-card backdrop-blur-xl"
-        : "border-transparent bg-background/75 backdrop-blur-md",
-    )}>
-      <nav className="section-shell flex h-[72px] items-center justify-between" aria-label="Asosiy navigatsiya">
-        <BrandLogo />
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
+      <div className="container mx-auto px-4">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-2 group">
+            <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-button">
+              <Home className="w-5 h-5 text-primary-foreground" />
+            </div>
+            <span className="text-xl font-bold text-foreground">NestPick</span>
+          </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
-          {links.map((link) => (
-            <Link
-              key={link.label}
-              to={link.to}
-              className="rounded-lg px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-            >
-              {link.label}
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center gap-8">
+            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+              Bosh sahifa
             </Link>
-          ))}
-        </div>
-
-        <div className="hidden items-center gap-2 md:flex">
-          <Button asChild variant="ghost" size="icon" className="relative" aria-label="Saralangan uylar">
-            <Link to="/?view=favorites">
-              <Heart className="h-5 w-5" />
-              {favorites.length > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-accent-foreground">
-                  {favorites.length}
-                </span>
-              )}
+            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+              Mulklar
             </Link>
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label={theme === "dark" ? "Kunduzgi rejimni yoqish" : "Tungi rejimni yoqish"}
-          >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
-          <Button asChild className="ml-1">
-            <Link to="/auth">Kirish</Link>
-          </Button>
-        </div>
-
-        <div className="flex items-center gap-1 md:hidden">
-          <Button asChild variant="ghost" size="icon" className="relative" aria-label="Saralangan uylar">
-            <Link to="/?view=favorites">
-              <Heart className="h-5 w-5" />
-              {favorites.length > 0 && <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-accent" />}
+            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+              Biz haqimizda
             </Link>
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsMenuOpen((open) => !open)}
-            aria-expanded={isMenuOpen}
-            aria-controls="mobile-navigation"
-            aria-label={isMenuOpen ? "Menyuni yopish" : "Menyuni ochish"}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
-        </div>
-      </nav>
+            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
+              Aloqa
+            </Link>
+          </div>
 
-      {isMenuOpen && (
-        <div id="mobile-navigation" className="border-t border-border bg-background px-4 pb-6 pt-3 md:hidden">
-          <div className="mx-auto flex max-w-lg flex-col gap-1">
-            {links.map((link) => (
-              <Link key={link.label} to={link.to} className="rounded-xl px-4 py-3.5 font-semibold text-foreground hover:bg-secondary">
-                {link.label}
-              </Link>
-            ))}
-            <div className="mt-3 grid grid-cols-2 gap-3 border-t border-border pt-4">
-              <Button variant="outline" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
-                {theme === "dark" ? <Sun /> : <Moon />}
-                {theme === "dark" ? "Kunduzgi" : "Tungi rejim"}
+          {/* Auth Buttons */}
+          <div className="hidden md:flex items-center gap-3">
+            <Link to="/auth">
+              <Button variant="ghost" size="default">
+                Kirish
               </Button>
-              <Button asChild><Link to="/auth">Kirish</Link></Button>
+            </Link>
+            <Link to="/auth?mode=signup">
+              <Button variant="hero" size="default">
+                Ro'yxatdan o'tish
+              </Button>
+            </Link>
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            className="md:hidden p-2 text-foreground"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden py-4 border-t border-border animate-fade-in">
+            <div className="flex flex-col gap-4">
+              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
+                Bosh sahifa
+              </Link>
+              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
+                Mulklar
+              </Link>
+              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
+                Biz haqimizda
+              </Link>
+              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
+                Aloqa
+              </Link>
+              <div className="flex gap-3 pt-4 border-t border-border">
+                <Link to="/auth" className="flex-1">
+                  <Button variant="outline" className="w-full">
+                    Kirish
+                  </Button>
+                </Link>
+                <Link to="/auth?mode=signup" className="flex-1">
+                  <Button variant="hero" className="w-full">
+                    Ro'yxatdan o'tish
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </header>
+        )}
+      </div>
+    </nav>
   );
 };
 

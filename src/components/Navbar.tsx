@@ -1,96 +1,21 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Home, Menu, X } from "lucide-react";
+import { Home, Menu, X, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center shadow-button">
-              <Home className="w-5 h-5 text-primary-foreground" />
-            </div>
-            <span className="text-xl font-bold text-foreground">NestPick</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
-              Bosh sahifa
-            </Link>
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
-              Mulklar
-            </Link>
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
-              Biz haqimizda
-            </Link>
-            <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium">
-              Aloqa
-            </Link>
-          </div>
-
-          {/* Auth Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <Link to="/auth">
-              <Button variant="ghost" size="default">
-                Kirish
-              </Button>
-            </Link>
-            <Link to="/auth?mode=signup">
-              <Button variant="hero" size="default">
-                Ro'yxatdan o'tish
-              </Button>
-            </Link>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-border animate-fade-in">
-            <div className="flex flex-col gap-4">
-              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
-                Bosh sahifa
-              </Link>
-              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
-                Mulklar
-              </Link>
-              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
-                Biz haqimizda
-              </Link>
-              <Link to="/" className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2">
-                Aloqa
-              </Link>
-              <div className="flex gap-3 pt-4 border-t border-border">
-                <Link to="/auth" className="flex-1">
-                  <Button variant="outline" className="w-full">
-                    Kirish
-                  </Button>
-                </Link>
-                <Link to="/auth?mode=signup" className="flex-1">
-                  <Button variant="hero" className="w-full">
-                    Ro'yxatdan o'tish
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        )}
+  const close = () => setIsMenuOpen(false);
+  return <header className="site-header">
+    <nav className="page-container" aria-label="Asosiy navigatsiya">
+      <div className="flex h-20 items-center justify-between gap-4">
+        <Link to="/" className="brand" aria-label="NestHaven bosh sahifa"><span className="brand-mark"><Home size={23} strokeWidth={1.8} /></span><span>Nest<span className="text-primary">Haven</span><span className="brand-dot">.</span></span></Link>
+        <div className="hidden lg:flex items-center gap-8 text-sm font-medium"><Link to="/" className="text-primary">Bosh sahifa</Link><Link to="/#mulklar">Uylar</Link><Link to="/#afzalliklar">Biz haqimizda</Link><Link to="/#aloqa">Aloqa</Link></div>
+        <div className="flex items-center gap-2 md:gap-4"><ThemeToggle /><Link to="/auth" className="hidden md:block text-sm font-semibold">Kirish</Link><Button asChild className="hidden md:inline-flex rounded-full"><Link to="/auth?mode=signup">Ro'yxatdan o'tish <ArrowUpRight size={16} /></Link></Button><button type="button" className="theme-toggle lg:hidden" aria-label={isMenuOpen ? "Menyuni yopish" : "Menyuni ochish"} aria-expanded={isMenuOpen} aria-controls="mobile-menu" onClick={() => setIsMenuOpen(!isMenuOpen)}>{isMenuOpen ? <X /> : <Menu />}</button></div>
       </div>
+      {isMenuOpen && <div id="mobile-menu" className="mobile-menu"><Link to="/" onClick={close}>Bosh sahifa</Link><Link to="/#mulklar" onClick={close}>Uylar</Link><Link to="/#afzalliklar" onClick={close}>Biz haqimizda</Link><Link to="/#aloqa" onClick={close}>Aloqa</Link><div className="flex gap-3"><Button asChild variant="outline"><Link to="/auth" onClick={close}>Kirish</Link></Button><Button asChild><Link to="/auth?mode=signup" onClick={close}>Ro'yxatdan o'tish</Link></Button></div></div>}
     </nav>
-  );
+  </header>;
 };
-
 export default Navbar;

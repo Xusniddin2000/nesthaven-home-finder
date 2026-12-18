@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-primary-foreground">
-      <div className="container mx-auto px-4 py-16">
+    <footer id="aloqa" className="site-footer">
+      <div className="page-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
@@ -13,20 +13,20 @@ const Footer = () => {
               <div className="w-10 h-10 rounded-xl gradient-hero flex items-center justify-center">
                 <Home className="w-5 h-5 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold">NestPick</span>
+              <span className="text-xl font-bold">NestHaven</span>
             </Link>
-            <p className="text-primary-foreground/70 text-sm leading-relaxed mb-6">
+            <p className="footer-muted text-sm leading-relaxed mb-6">
               Orzuyingizdagi uyni topishda ishonchli hamkoringiz. 
               Biz bilan qulaylik va ishonch bir joyda.
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="#aloqa" aria-label="Ijtimoiy tarmoq" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="#aloqa" aria-label="Ijtimoiy tarmoq" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="#aloqa" aria-label="Ijtimoiy tarmoq" className="w-10 h-10 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary transition-colors">
                 <Twitter className="w-5 h-5" />
               </a>
             </div>
@@ -37,22 +37,22 @@ const Footer = () => {
             <h3 className="text-lg font-bold mb-6">Tezkor havolalar</h3>
             <ul className="space-y-3">
               <li>
-                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                <Link to="/" className="footer-muted hover:text-primary transition-colors text-sm">
                   Bosh sahifa
                 </Link>
               </li>
               <li>
-                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                <Link to="/" className="footer-muted hover:text-primary transition-colors text-sm">
                   Mulklar
                 </Link>
               </li>
               <li>
-                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                <Link to="/" className="footer-muted hover:text-primary transition-colors text-sm">
                   Biz haqimizda
                 </Link>
               </li>
               <li>
-                <Link to="/" className="text-primary-foreground/70 hover:text-primary transition-colors text-sm">
+                <Link to="/" className="footer-muted hover:text-primary transition-colors text-sm">
                   Aloqa
                 </Link>
               </li>
@@ -65,17 +65,17 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-                <span className="text-primary-foreground/70 text-sm">
+                <span className="footer-muted text-sm">
                   Toshkent shahri, Amir Temur ko'chasi, 15
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
-                <span className="text-primary-foreground/70 text-sm">+998 90 123 45 67</span>
+                <span className="footer-muted text-sm">+998 90 123 45 67</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <span className="text-primary-foreground/70 text-sm">info@nestpick.uz</span>
+                <span className="footer-muted text-sm">info@nesthaven.uz</span>
               </li>
             </ul>
           </div>
@@ -83,16 +83,17 @@ const Footer = () => {
           {/* Newsletter */}
           <div>
             <h3 className="text-lg font-bold mb-6">Yangiliklar</h3>
-            <p className="text-primary-foreground/70 text-sm mb-4">
+            <p className="footer-muted text-sm mb-4">
               Eng so'nggi takliflar va yangiliklar haqida birinchi bo'lib xabar oling.
             </p>
             <div className="flex gap-2">
               <input
                 type="email"
                 placeholder="Email manzilingiz"
-                className="flex-1 px-4 py-2 rounded-lg bg-primary-foreground/10 border-0 text-primary-foreground placeholder:text-primary-foreground/50 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                aria-label="Yangiliklar uchun email"
+                className="min-w-0 flex-1 px-4 py-2 rounded-lg bg-primary-foreground/10 border-0 text-primary-foreground placeholder:footer-muted text-sm focus:outline-none focus:ring-2 focus:ring-primary"
               />
-              <Button variant="hero" size="icon" className="shrink-0">
+              <Button aria-label="Yangiliklarga obuna bo‘lish" variant="hero" size="icon" className="shrink-0">
                 <Send className="w-4 h-4" />
               </Button>
             </div>
@@ -101,10 +102,10 @@ const Footer = () => {
       </div>
 
       {/* Bottom Bar */}
-      <div className="border-t border-primary-foreground/10">
-        <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
-            <p>© 2024 NestPick. Barcha huquqlar himoyalangan.</p>
+      <div className="border-t footer-border">
+        <div className="page-container py-6">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm footer-muted">
+            <p>© 2026 NestHaven. Barcha huquqlar himoyalangan.</p>
             <div className="flex gap-6">
               <Link to="/" className="hover:text-primary transition-colors">
                 Maxfiylik siyosati

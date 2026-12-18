@@ -25,13 +25,13 @@ const features = [
 
 const Features = () => {
   return (
-    <section className="py-20 bg-secondary">
-      <div className="container mx-auto px-4">
+    <section id="afzalliklar" className="py-16 md:py-20 bg-secondary/60">
+      <div className="page-container">
         <div className="text-center mb-12">
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
+          <span className="section-label">
             Nega bizni tanlashadi
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
+          <h2 className="section-title">
             Afzalliklarimiz
           </h2>
         </div>
@@ -40,11 +40,11 @@ const Features = () => {
           {features.map((feature, index) => (
             <div
               key={feature.title}
-              className="text-center p-6 bg-card rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 animate-fade-in"
+              className="text-left p-6 bg-card rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300 animate-fade-in"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="w-16 h-16 mx-auto rounded-2xl gradient-hero flex items-center justify-center shadow-button mb-5">
-                <feature.icon className="w-7 h-7 text-primary-foreground" />
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shadow-button mb-5">
+                <feature.icon className="w-5 h-5 text-primary" />
               </div>
               <h3 className="text-lg font-bold text-foreground mb-3">
                 {feature.title}

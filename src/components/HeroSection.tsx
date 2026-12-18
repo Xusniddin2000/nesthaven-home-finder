@@ -1,85 +1,33 @@
-import { Search, MapPin, Home, Building } from "lucide-react";
+import { Search, MapPin, ChevronDown, ArrowUpRight, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-apartment.jpg";
+import CityBackground from "./CityBackground";
+import { useState } from "react";
 
 const HeroSection = () => {
-  return (
-    <section className="relative min-h-[90vh] flex items-center pt-16">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Modern apartment interior"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-foreground/80 via-foreground/50 to-transparent" />
+  const [filters, setFilters] = useState(false);
+  return <section className="hero-section" aria-labelledby="hero-title">
+    <div className="hero-frame">
+      <CityBackground />
+      <div className="hero-content">
+        <span className="hero-eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-accent" /> YANGI MANZIL. YANGI HAYOT.</span>
+        <h1 id="hero-title">Shunchaki uy emas.<br /><span>O‘zingizga mos hayot.</span></h1>
+        <p>Shahar ritmidan sokin mahallalargacha —<br className="hidden sm:block" /> sizni uydek his qildiradigan manzilni toping.</p>
+        <a href="#mulklar" className="hero-link">Yangi manzilingizni kashf eting <ArrowUpRight size={19} /></a>
       </div>
-
-      {/* Content */}
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 text-primary-foreground text-sm font-medium mb-6 animate-fade-in">
-            <Home className="w-4 h-4" />
-            O'zingizga mos uyni toping
-          </span>
-          
-          <h1 className="text-4xl md:text-6xl font-extrabold text-primary-foreground leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-            Orzuyingizdagi uyni
-            <span className="block text-primary"> birgalikda topamiz</span>
-          </h1>
-          
-          <p className="text-lg md:text-xl text-primary-foreground/80 mb-8 animate-fade-in" style={{ animationDelay: "0.2s" }}>
-            Minglab premium mulklar orasidan o'zingizga mos variantni tanlang. 
-            Biz bilan ijara jarayoni oson va ishonchli.
-          </p>
-
-          {/* Search Box */}
-          <div className="bg-card rounded-2xl p-4 shadow-card-hover animate-fade-in" style={{ animationDelay: "0.3s" }}>
-            <div className="flex flex-col md:flex-row gap-4">
-              <div className="flex-1 relative">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type="text"
-                  placeholder="Shahar yoki tuman kiriting..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border-0 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-              <div className="flex-1 relative">
-                <Building className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <select className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border-0 text-foreground appearance-none focus:outline-none focus:ring-2 focus:ring-primary">
-                  <option value="">Mulk turi</option>
-                  <option value="apartment">Kvartira</option>
-                  <option value="house">Uy</option>
-                  <option value="studio">Studiya</option>
-                  <option value="penthouse">Penthouse</option>
-                </select>
-              </div>
-              <Button variant="hero" size="lg" className="gap-2">
-                <Search className="w-5 h-5" />
-                Qidirish
-              </Button>
-            </div>
-          </div>
-
-          {/* Stats */}
-          <div className="flex gap-8 mt-10 animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <div>
-              <p className="text-3xl font-bold text-primary-foreground">5000+</p>
-              <p className="text-primary-foreground/70 text-sm">Mulklar</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-primary-foreground">2500+</p>
-              <p className="text-primary-foreground/70 text-sm">Mamnun mijozlar</p>
-            </div>
-            <div>
-              <p className="text-3xl font-bold text-primary-foreground">50+</p>
-              <p className="text-primary-foreground/70 text-sm">Shaharlar</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+      <div className="hero-caption"><MapPin size={15} /><span>Yashash uchun yangi ilhom</span></div>
+    </div>
+    <div className="search-panel">
+      <div className="search-heading"><span className="flex items-center gap-2 font-semibold"><span className="h-2 w-2 rounded-full bg-primary" /> Sizning uyingiz shu yerdan boshlanadi</span><button type="button" aria-expanded={filters} className="filter-toggle" onClick={() => setFilters(!filters)}><SlidersHorizontal size={16} /> Filtrlar</button></div>
+      <form className="search-fields" onSubmit={(e) => { e.preventDefault(); document.getElementById("mulklar")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }}>
+        <label className="search-field location-field"><span>QAYERDA?</span><div><MapPin size={18} className="text-primary" /><input aria-label="Shahar yoki tuman" list="locations" placeholder="Shahar yoki tuman" /><datalist id="locations"><option value="Toshkent" /><option value="Samarqand" /><option value="Chilonzor" /></datalist></div></label>
+        <label className="search-field"><span>MULK TURI</span><div><select aria-label="Mulk turi"><option value="">Barcha uylar</option><option value="apartment">Kvartira</option><option value="house">Uy</option><option value="studio">Studiya</option><option value="penthouse">Penthouse</option></select><ChevronDown size={16} /></div></label>
+        <label className="search-field"><span>NARX ORALIG‘I</span><div><select aria-label="Narx oralig‘i"><option>Istalgan narx</option><option>$500 gacha</option><option>$500 – $1,000</option><option>$1,000 dan yuqori</option></select><ChevronDown size={16} /></div></label>
+        <Button type="submit" size="lg" className="search-submit"><Search size={19} /> Uylarni ko‘rish</Button>
+        {filters && <label className="search-field extra-filter"><span>XONALAR SONI</span><div><select aria-label="Xonalar soni"><option>Istalgan</option><option>1 xona</option><option>2 xona</option><option>3+ xona</option></select><ChevronDown size={16} /></div></label>}
+      </form>
+      <p className="search-note">Namuna takliflar bilan tanishing. Qidiruv xizmatiga ulanish hali yoqilmagan.</p>
+    </div>
+    <div className="hero-trust page-container"><span><ShieldCheck size={18} /> Ishonch bilan tanlang</span><span>Qulay uylar</span><span>Shaffof takliflar</span><span>Bir joyda, siz uchun</span></div>
+  </section>;
 };
-
 export default HeroSection;

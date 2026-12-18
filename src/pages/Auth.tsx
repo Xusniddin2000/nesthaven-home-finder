@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Home, Mail, Lock, User, Eye, EyeOff, ArrowLeft } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
+import CityBackground from "@/components/CityBackground";
 
 const Auth = () => {
   const [searchParams] = useSearchParams();
@@ -22,13 +24,14 @@ const Auth = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
+    // Presentation-only form: authentication is not connected.
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen flex relative">
+      <div className="absolute top-5 right-5 z-30"><ThemeToggle /></div>
       {/* Left Side - Form */}
-      <div className="flex-1 flex items-center justify-center p-8 bg-background">
+      <div className="flex-1 flex items-center justify-center px-6 py-12 md:p-12 bg-background">
         <div className="w-full max-w-md">
           {/* Back Link */}
           <Link
@@ -44,7 +47,7 @@ const Auth = () => {
             <div className="w-12 h-12 rounded-xl gradient-hero flex items-center justify-center shadow-button">
               <Home className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold text-foreground">NestPick</span>
+            <span className="text-2xl font-bold text-foreground">NestHaven<span className="text-accent">.</span></span>
           </div>
 
           {/* Title */}
@@ -66,6 +69,8 @@ const Auth = () => {
                 <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
                 <input
                   type="text"
+                  aria-label="To‘liq ism"
+                  autoComplete="name"
                   placeholder="To'liq ismingiz"
                   value={formData.name}
                   onChange={(e) =>
@@ -80,6 +85,8 @@ const Auth = () => {
               <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="email"
+                aria-label="Email manzilingiz"
+                autoComplete="email"
                 placeholder="Email manzilingiz"
                 value={formData.email}
                 onChange={(e) =>
@@ -93,6 +100,8 @@ const Auth = () => {
               <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type={showPassword ? "text" : "password"}
+                aria-label="Parolingiz"
+                autoComplete={isLogin ? "current-password" : "new-password"}
                 placeholder="Parolingiz"
                 value={formData.password}
                 onChange={(e) =>
@@ -102,8 +111,9 @@ const Auth = () => {
               />
               <button
                 type="button"
+                aria-label={showPassword ? "Parolni yashirish" : "Parolni ko‘rsatish"}
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                className="absolute right-2 top-1/2 flex h-11 w-11 items-center justify-center -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
               >
                 {showPassword ? (
                   <EyeOff className="w-5 h-5" />
@@ -129,6 +139,7 @@ const Auth = () => {
             </Button>
           </form>
 
+          <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">Namuna interfeys. Hisob yaratish va kirish xizmati hali ulanmagan.</p>
           {/* Divider */}
           <div className="flex items-center gap-4 my-8">
             <div className="flex-1 h-px bg-border" />
@@ -181,24 +192,15 @@ const Auth = () => {
         </div>
       </div>
 
-      {/* Right Side - Image */}
-      <div className="hidden lg:block lg:w-1/2 relative">
-        <div className="absolute inset-0 gradient-hero opacity-90" />
-        <div className="absolute inset-0 flex items-center justify-center p-12">
-          <div className="text-center text-primary-foreground">
-            <div className="w-20 h-20 mx-auto rounded-2xl bg-primary-foreground/20 flex items-center justify-center mb-8 animate-float">
-              <Home className="w-10 h-10" />
-            </div>
-            <h2 className="text-4xl font-bold mb-4">
-              Orzuyingizdagi uyni toping
-            </h2>
-            <p className="text-primary-foreground/80 text-lg max-w-md mx-auto">
-              Minglab premium mulklar orasidan o'zingizga mos variantni tanlang. 
-              Bizning platformamiz bilan ijara jarayoni hech qachon bunday oson bo'lmagan.
-            </p>
-          </div>
+      <aside className="auth-scene" aria-label="Shahar manzarasi">
+        <CityBackground />
+        <div className="auth-scene-content">
+          <span className="mb-5 text-xs font-semibold uppercase tracking-[.2em]">NESTHAVEN BILAN YANGI BOSHLANISH</span>
+          <h2 className="mb-6 text-5xl font-semibold leading-tight">O‘zingizni uyda<br />his qiling.</h2>
+          <p className="max-w-sm text-base leading-7 text-scene-foreground/80">Yangi shahar. Yangi imkoniyatlar. Sizga mos uy esa shu yerda.</p>
+          <div className="mt-10 flex items-center gap-3 border-t border-scene-foreground/20 pt-6"><Home size={22} /><span className="text-sm">Sizning keyingi manzilingiz — NestHaven.</span></div>
         </div>
-      </div>
+      </aside>
     </div>
   );
 };

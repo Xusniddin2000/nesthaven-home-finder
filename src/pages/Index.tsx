@@ -8,9 +8,11 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      <main>
       <HeroSection />
       <FeaturedProperties />
       <Features />
+      </main>
       <Footer />
     </div>
   );

@@ -56,30 +56,30 @@ const properties = [
 
 const FeaturedProperties = () => {
   return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="mulklar" className="py-16 md:py-20 bg-background">
+      <div className="page-container">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
           <div>
-            <span className="text-primary font-semibold text-sm uppercase tracking-wider">
-              Premium Mulklar
+            <span className="section-label">
+              SIZ UCHUN TANLANGAN
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2">
-              Eng yaxshi takliflar
+            <h2 className="section-title">
+              Uyga qaytish yoqimli bo‘lsin.
             </h2>
-            <p className="text-muted-foreground mt-3 max-w-lg">
+            <p className="text-muted-foreground mt-4 max-w-lg text-sm leading-6">
               Bizning tanlangan eng yaxshi mulklarimizni ko'rib chiqing. 
               Har bir uy sifat va qulaylik uchun tanlangan.
             </p>
           </div>
-          <Button variant="heroOutline" className="gap-2 self-start md:self-auto">
+          <Button variant="outline" className="gap-2 rounded-full self-start md:self-auto" onClick={() => document.getElementById("mulklar")?.scrollIntoView()}>
             Barchasini ko'rish
             <ArrowRight className="w-4 h-4" />
           </Button>
         </div>
 
         {/* Properties Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {properties.map((property, index) => (
             <div
               key={property.id}

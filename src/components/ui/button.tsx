@@ -19,11 +19,11 @@ const buttonVariants = cva(
         heroOutline: "border-2 border-primary/20 bg-primary/5 text-primary hover:bg-primary hover:text-primary-foreground",
       },
       size: {
-        default: "h-10 px-4 py-2",
+        default: "h-11 px-5 py-2",
         sm: "h-9 rounded-md px-3",
         lg: "h-12 rounded-xl px-8 text-base",
         xl: "h-14 rounded-xl px-10 text-lg",
-        icon: "h-10 w-10",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

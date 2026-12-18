@@ -17,6 +17,9 @@ export default {
         sans: ['Plus Jakarta Sans', 'sans-serif'],
       },
       colors: {
+        scene: { DEFAULT: "hsl(var(--scene))", foreground: "hsl(var(--scene-foreground))", accent: "hsl(var(--scene-accent))" },
+        success: "hsl(var(--success))",
+        warning: "hsl(var(--warning))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
